@@ -25,10 +25,16 @@ class InvertedIndex:
                     self.index[term][doc_id] = 0
                 self.index[term][doc_id] += 1
 
-        print(self.index)
-
     def get_term_stats(self, term):
-        pass
+        if term not in self.index:
+            return None
+
+        return {
+            "term": term,
+            "document_frequency": len(self.index[term]),
+            "total_frequency": sum(self.index[term].values()),
+            "documents": self.index[term],
+        }
 
     def size(self):
-        pass
+        return len(self.index)
