@@ -6,6 +6,8 @@ class InvertedIndex:
     def __init__(self):
         self.doc_list = []
         self.index = {}
+        self.add_document()
+        self.add_index()
 
     def add_document(self):
         for i in range(1, 3):
@@ -28,13 +30,13 @@ class InvertedIndex:
     def get_term_stats(self, term):
         if term not in self.index:
             return None
-
-        return {
-            "term": term,
-            "document_frequency": len(self.index[term]),
-            "total_frequency": sum(self.index[term].values()),
-            "documents": self.index[term],
-        }
+        else:
+            return {
+                "term": term,
+                "document_frequency": len(self.index[term]),
+                "total_frequency": sum(self.index[term].values()),
+                "documents": self.index[term],
+            }
 
     def size(self):
         return len(self.index)
