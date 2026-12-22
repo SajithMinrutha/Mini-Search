@@ -1,9 +1,10 @@
-from text_processor import TextProcessor
+from inverted_index import InvertedIndex
 
 
 def main():
-    text = " Hello, World!!!   "
-    print(TextProcessor.process(text))
+    search = InvertedIndex()
+    search.add_document()
+    search.add_index()
 
 
 if __name__ == "__main__":
