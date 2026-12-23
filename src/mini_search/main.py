@@ -15,6 +15,7 @@ def main():
     print(document_frequency)
     print(inverse_document_frequency)
     print(ranker.calculate_score("deep learning", 1))
+    print(ranker.ranked_results("python"))
 
 
 if __name__ == "__main__":

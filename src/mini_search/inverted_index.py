@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from document import Document
 from text_processor import TextProcessor
 
@@ -10,15 +12,21 @@ class InvertedIndex:
         self.add_index()
 
     def add_document(self):
-        for i in range(1, 3):
+        p = Path(
+            "/Users/sajithminrutha/Documents/python/Projects/Mini Search/src/mini_search/documents"
+        )
+        file_list = [x.name for x in p.iterdir() if x.is_file() and x.suffix == ".txt"]
+        for i, file in enumerate(file_list, start=1):
+            print(file)
             with open(
-                f"/Users/sajithminrutha/Documents/python/Projects/Mini Search/src/mini_search/documents/document{i}.txt",
+                f"/Users/sajithminrutha/Documents/python/Projects/Mini Search/src/mini_search/documents/{file}",
                 "r",
             ) as f:
                 self.doc_list.append(Document(i, f.read()))
 
     def add_index(self):
-        for doc_id, doc in enumerate(self.doc_list, start=1):
+        for doc in self.doc_list:
+            doc_id = doc.id
             tokens = TextProcessor.process(doc.get_content())
             for term in tokens:
                 if term not in self.index:
