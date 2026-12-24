@@ -1,50 +1,35 @@
-from pathlib import Path
-
 from document import Document
 from text_processor import TextProcessor
 
 
 class InvertedIndex:
-    def __init__(self):
+    def __init__(self, documents: list[Document] | None = None):
         self.doc_list = []
         self.index = {}
-        self.add_document()
-        self.add_index()
 
-    def add_document(self):
-        p = Path(
-            "/Users/sajithminrutha/Documents/python/Projects/Mini Search/src/mini_search/documents"
-        )
-        file_list = [x.name for x in p.iterdir() if x.is_file() and x.suffix == ".txt"]
-        for i, file in enumerate(file_list, start=1):
-            print(file)
-            with open(
-                f"/Users/sajithminrutha/Documents/python/Projects/Mini Search/src/mini_search/documents/{file}",
-                "r",
-            ) as f:
-                self.doc_list.append(Document(i, f.read()))
+        if documents is not None:
+            for document in documents:
+                self.add_document(document)
 
-    def add_index(self):
-        for doc in self.doc_list:
-            doc_id = doc.id
-            tokens = TextProcessor.process(doc.get_content())
-            for term in tokens:
-                if term not in self.index:
-                    self.index[term] = {}
-                if doc_id not in self.index[term]:
-                    self.index[term][doc_id] = 0
-                self.index[term][doc_id] += 1
+    def add_document(self, document):
+        self.doc_list.append(document)
+        tokens = TextProcessor.process(document.get_content())
+        for term in tokens:
+            if term not in self.index:
+                self.index[term] = {}
+            if document.id not in self.index[term]:
+                self.index[term][document.id] = 0
+            self.index[term][document.id] += 1
 
     def get_term_stats(self, term):
         if term not in self.index:
             return None
-        else:
-            return {
-                "term": term,
-                "document_frequency": len(self.index[term]),
-                "total_frequency": sum(self.index[term].values()),
-                "documents": self.index[term],
-            }
+        return {
+            "term": term,
+            "document_frequency": len(self.index[term]),
+            "total_frequency": sum(self.index[term].values()),
+            "documents": self.index[term],
+        }
 
     def size(self):
         return len(self.index)
