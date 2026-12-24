@@ -1,7 +1,6 @@
 import pytest
 
 from mini_search.document import Document
-from mini_search.inverted_index import InvertedIndex
 from mini_search.search_engine import SearchEngine
 
 
@@ -12,9 +11,8 @@ def search_engine():
         Document(2, "Python is powerful"),
         Document(3, "Machine learning is great"),
     ]
-
-    index = InvertedIndex(documents)
-    return SearchEngine(index)
+    search_engine = SearchEngine(documents)
+    return search_engine
 
 
 def test_search(search_engine):

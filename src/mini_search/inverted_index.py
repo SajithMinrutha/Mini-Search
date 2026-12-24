@@ -1,17 +1,15 @@
-from document import Document
-from text_processor import TextProcessor
+from .text_processor import TextProcessor
 
 
 class InvertedIndex:
-    def __init__(self, documents: list[Document] | None = None):
+    def __init__(self, documents=None):
         self.doc_list = []
         self.index = {}
-
         if documents is not None:
             for document in documents:
-                self.add_document(document)
+                self.add_index(document)
 
-    def add_document(self, document):
+    def add_index(self, document):
         self.doc_list.append(document)
         tokens = TextProcessor.process(document.get_content())
         for term in tokens:
