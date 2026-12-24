@@ -1,0 +1,17 @@
+Search engines are software systems designed to retrieve relevant information from large collections of documents. Modern search engines process millions or billions of documents and attempt to identify the most useful results for a given user query.
+
+Information retrieval is the discipline concerned with searching, organizing, and retrieving information from document collections. Search systems are commonly used in websites, digital libraries, academic databases, enterprise applications, and file management systems.
+
+An inverted index is one of the fundamental data structures used in information retrieval. Instead of scanning every document whenever a user performs a search, an inverted index maps individual terms to the documents containing those terms. This allows search engines to retrieve matching documents efficiently.
+
+For example, if the word programming appears in documents one, three, and five, the inverted index stores those document identifiers under the programming term. The index can also store term frequency, which describes how many times a particular term appears in a document.
+
+Text processing is an important stage in building a search engine. Raw text usually contains punctuation, inconsistent capitalization, whitespace, and other variations. Tokenization divides text into smaller units called tokens. Text normalization converts different representations into a consistent format.
+
+A search engine may also use stemming and lemmatization to reduce related word forms to a common representation. For example, words such as running, runs, and ran may be processed to improve retrieval performance.
+
+Search ranking determines the order in which matching documents are presented to users. A basic search engine can rank documents using term frequency. More advanced search systems use algorithms such as TF-IDF and BM25 to estimate document relevance.
+
+Search queries may contain multiple terms, repeated words, or partially matching phrases. Search engines must handle these queries carefully to produce useful results. Ranking algorithms can consider how frequently query terms occur, how rare those terms are across the document collection, and how long individual documents are.
+
+Modern search systems combine indexing, text processing, ranking algorithms, distributed computing, and machine learning to retrieve relevant information quickly and accurately.
