@@ -1,7 +1,0 @@
-Python for Data Science
-
-Python has become the dominant language for data science and machine learning. Libraries like NumPy, Pandas, Scikit-learn, and TensorFlow make it easy to perform complex data analysis tasks.
-
-NumPy provides efficient numerical computing with multi-dimensional arrays. Pandas offers data manipulation tools for working with tabular data. Matplotlib and Seaborn enable data visualization.
-
-For machine learning, Scikit-learn implements classic algorithms, while PyTorch and TensorFlow provide tools for deep learning. Jupyter notebooks are the standard environment for interactive data exploration.
