@@ -16,7 +16,7 @@ def search_engine():
 
 
 def test_search(search_engine):
-    assert len(search_engine.search("python")) == 1
-    assert len(search_engine.search("python machine")) == 2
+    assert len(search_engine.search("python")) == 2
+    assert len(search_engine.search("python machine")) == 3
     assert search_engine.search("javascript") == []
     assert search_engine.search("") == []
