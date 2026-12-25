@@ -10,7 +10,7 @@ class SearchEngine:
 
     def search(self, query):
         results = {}
-        tokens = dict.fromkeys(TextProcessor.process(query))
+        tokens = list(dict.fromkeys(TextProcessor.process(query)))
         for term in tokens:
             info = self.inverted_index.get_term_stats(term)
             if info is None:
@@ -27,7 +27,7 @@ class SearchEngine:
     def ranked_search(self, query):
         ranker = Ranker(self.inverted_index)
         ranked_docs = ranker.ranked_results(query)
-        tokens = set(TextProcessor.process(query))
+        tokens = list(dict.fromkeys(TextProcessor.process(query)))
 
         results = []
         for doc_id, score in ranked_docs:
