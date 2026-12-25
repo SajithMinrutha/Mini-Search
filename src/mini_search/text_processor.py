@@ -2,6 +2,12 @@ import re
 
 
 class TextProcessor:
+    """
+    Normalize:remove white space,make all lowercase,remove punctuation
+    Tokenize: split into tokens
+
+    """
+
     @staticmethod
     def normalize(text: str):
         text_clean = text.strip()

@@ -2,6 +2,8 @@ from .text_processor import TextProcessor
 
 
 class InvertedIndex:
+    """create inverted index data structure to store all the terms in documents"""
+
     def __init__(self, documents=None):
         self.doc_list = []
         self.index = {}

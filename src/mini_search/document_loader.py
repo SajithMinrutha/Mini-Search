@@ -4,6 +4,7 @@ from .document import Document
 
 
 def load_documents(directory):
+    """inject documents into the inverted index class"""
     dir = Path(directory)
     documents = []
     file_list = sorted(x for x in dir.iterdir() if x.is_file() and x.suffix == ".txt")

@@ -4,6 +4,14 @@ from .text_processor import TextProcessor
 
 
 class Ranker:
+    """
+    calculate term frequency
+    calculate document frequency
+    calculate inverse document frequency using the formulae
+    calculate scores and use the scores to rank the results
+
+    """
+
     def __init__(self, inverted_index):
         self.inverted_index = inverted_index
 
